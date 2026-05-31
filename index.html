@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PurchaseX - Purchase Planning & Savings Tracker" />
+  <meta property="og:title" content="PurchaseX | Purchase Planning & Savings Tracker" />
+  <meta property="og:description" content="Purchase Planning & Savings Tracker by Minaj Enterprises" />
+  <meta property="og:image" content="og-img.png" />
+  <meta property="og:type" content="website" />
+  <title>PurchaseX | Purchase Planning & Savings Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg-orb bg-orb-a"></div>
+  <div class="bg-orb bg-orb-b"></div>
+  <div class="bg-grid"></div>
+
+  <header class="topbar glass-panel">
+    <div class="brand-wrap">
+      <img src="logo.jpg" alt="PurchaseX logo" class="brand-logo" />
+      <div>
+        <p class="eyebrow">Minaj Enterprises</p>
+        <h1>PurchaseX</h1>
+        <p class="subtitle">Purchase Planning & Savings Tracker</p>
+      </div>
+    </div>
+    <div class="topbar-copy">
+      <span class="chip">A Product of Minaj Enterprises</span>
+      <p>Plan. Save. Purchase. Achieve.</p>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero glass-panel">
+      <div>
+        <p class="eyebrow">Premium Financial Dashboard</p>
+        <h2>Track every future purchase with disciplined savings visibility.</h2>
+        <p class="hero-text">Create categories, add items, monitor savings progress, and export polished reports without leaving the browser.</p>
+      </div>
+      <div class="hero-actions">
+        <label class="search-box">
+          <span>Search categories, items, notes</span>
+          <input id="searchInput" type="search" placeholder="Search across your plan" />
+        </label>
+        <div class="action-row">
+          <button class="btn btn-ghost" id="exportJsonBtn">Export JSON</button>
+          <button class="btn btn-ghost" id="exportCsvBtn">Export CSV</button>
+          <button class="btn btn-primary" id="exportPdfBtn">Export PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h3>Performance Overview</h3>
+        </div>
+        <div class="filters">
+          <select id="statusFilter">
+            <option value="all">All Statuses</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+            <option value="purchased">Purchased</option>
+            <option value="not-purchased">Not Purchased</option>
+          </select>
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="glass-panel card-block">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Category Management</p>
+            <h3>Create Categories</h3>
+          </div>
+        </div>
+        <form id="categoryForm" class="form-grid">
+          <label>
+            <span>Category Name</span>
+            <input name="name" required placeholder="Room Renovation" />
+          </label>
+          <label>
+            <span>Category Description</span>
+            <textarea name="description" rows="3" placeholder="Short planning note"></textarea>
+          </label>
+          <label>
+            <span>Category Icon</span>
+            <input name="icon" placeholder="🏠" maxlength="3" />
+          </label>
+          <button class="btn btn-primary" type="submit">Add Category</button>
+        </form>
+
+        <div class="list-header">
+          <h4>Categories</h4>
+          <span id="categoryCount"></span>
+        </div>
+        <div id="categoryList" class="stack-list"></div>
+      </article>
+
+      <article class="glass-panel card-block">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Item Management</p>
+            <h3 id="activeCategoryTitle">Select a category</h3>
+          </div>
+          <button class="btn btn-ghost" id="editCategoryBtn" type="button">Edit Category</button>
+        </div>
+
+        <div class="meta-strip" id="activeCategoryMeta"></div>
+
+        <form id="itemForm" class="form-grid">
+          <label>
+            <span>Item Name</span>
+            <input name="name" required placeholder="Bed" />
+          </label>
+          <label>
+            <span>Target Amount (₹)</span>
+            <input name="targetAmount" type="number" min="1" step="1" required placeholder="50000" />
+          </label>
+          <label>
+            <span>Current Saved Amount (₹)</span>
+            <input name="savedAmount" type="number" min="0" step="1" value="0" />
+          </label>
+          <label>
+            <span>Notes</span>
+            <textarea name="notes" rows="3" placeholder="Optional item notes"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Add Item to Category</button>
+        </form>
+
+        <div class="list-header">
+          <h4>Items in Category</h4>
+          <span id="itemCount"></span>
+        </div>
+        <div id="itemList" class="stack-list"></div>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Category Analytics</p>
+          <h3>Completion Intelligence</h3>
+        </div>
+      </div>
+      <div id="categoryAnalyticsList" class="analytics-grid"></div>
+    </section>
+
+    <section class="section-block charts-grid">
+      <article class="glass-panel chart-card">
+        <div class="chart-title">
+          <h3>Category Progress Chart</h3>
+          <p>Completion by category</p>
+        </div>
+        <canvas id="categoryProgressChart"></canvas>
+      </article>
+
+      <article class="glass-panel chart-card">
+        <div class="chart-title">
+          <h3>Savings Distribution Chart</h3>
+          <p>Saved versus remaining</p>
+        </div>
+        <canvas id="savingsDistributionChart"></canvas>
+      </article>
+
+      <article class="glass-panel chart-card">
+        <div class="chart-title">
+          <h3>Completion Statistics Chart</h3>
+          <p>Status balance across your plan</p>
+        </div>
+        <canvas id="completionStatisticsChart"></canvas>
+      </article>
+
+      <article class="glass-panel chart-card">
+        <div class="chart-title">
+          <h3>Monthly Savings Trend Chart</h3>
+          <p>Recorded savings activity by month</p>
+        </div>
+        <canvas id="monthlySavingsTrendChart"></canvas>
+      </article>
+    </section>
+
+    <section class="section-block reports-grid">
+      <article class="glass-panel report-card">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Purchased Items</p>
+            <h3>Confirmed Purchases</h3>
+          </div>
+          <img src="logo.jpg" alt="PurchaseX logo" class="micro-logo" />
+        </div>
+        <div id="purchasedItemsList" class="stack-list"></div>
+      </article>
+
+      <article class="glass-panel report-card">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Upcoming Purchases</p>
+            <h3>Closest to Completion</h3>
+          </div>
+          <img src="logo.jpg" alt="PurchaseX logo" class="micro-logo" />
+        </div>
+        <div id="upcomingItemsList" class="stack-list"></div>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <article class="glass-panel export-panel">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Exports</p>
+            <h3>Reports and Downloads</h3>
+          </div>
+          <div class="brand-inline">
+            <img src="logo.jpg" alt="PurchaseX logo" class="micro-logo" />
+            <span>Minaj Enterprises</span>
+          </div>
+        </div>
+        <p class="muted">PDF export opens a print-friendly report with charts, statistics, logo, and company branding. CSV and JSON export your structured data instantly.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer glass-panel">
+    <p>© 2026 Minaj Enterprises. All Rights Reserved.</p>
+    <p>PurchaseX™ is a proprietary planning and financial tracking platform developed and maintained by Minaj Enterprises.</p>
+    <p>Designed to help individuals organize, track, and achieve personal purchase goals through structured savings and progress monitoring.</p>
+    <p>This software is intended for educational, analytical, and personal financial planning purposes only.</p>
+    <p>Minaj Enterprises | Building Tools for Smarter Financial Decisions</p>
+    <p>Version 1.0</p>
+  </footer>
+
+  <div id="modalOverlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Action Required</p>
+          <h3 id="modalTitle">Modal Title</h3>
+        </div>
+        <button class="btn btn-ghost" type="button" id="modalCloseBtn">Close</button>
+      </div>
+      <p id="modalMessage" class="modal-message"></p>
+      <label id="modalInputWrap" class="modal-input-wrap hidden">
+        <span id="modalInputLabel">Value</span>
+        <input id="modalInput" type="text" />
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-primary" type="button" id="modalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
