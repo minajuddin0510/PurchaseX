@@ -344,6 +344,7 @@ h1 {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 22px;
+  align-items: start;
 }
 
 .card-block {
@@ -351,6 +352,43 @@ h1 {
   padding: 24px;
   display: grid;
   gap: 18px;
+}
+
+.workspace-grid > .card-block:first-child {
+  align-self: start;
+  max-height: clamp(720px, 84vh, 920px);
+  overflow: hidden;
+}
+
+.workspace-grid > .card-block:first-child .stack-list {
+  overflow-y: auto;
+  max-height: calc(clamp(720px, 84vh, 920px) - 270px);
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) rgba(255, 255, 255, 0.08);
+}
+
+.workspace-grid > .card-block:first-child .stack-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.workspace-grid > .card-block:first-child .stack-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+
+.workspace-grid > .card-block:first-child .stack-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold), var(--gold-strong));
+  border-radius: 999px;
+  border: 2px solid rgba(7, 8, 10, 0.8);
+}
+
+.workspace-grid > .card-block:first-child .stack-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--gold-strong), #ffdca0);
+}
+
+.workspace-grid > .card-block:first-child .stack-list {
+  padding-bottom: 2px;
 }
 
 .form-grid {
